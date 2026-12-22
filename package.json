@@ -1,0 +1,17 @@
+{
+  "name": "lakshay-sachdeva-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --open",
+    "build": "vite build --base=./ --outDir deploy --emptyOutDir",
+    "preview": "vite preview --base=./ --outDir deploy --open"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  }
+}

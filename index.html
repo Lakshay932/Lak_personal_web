@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lakshay Sachdeva — Editor & Filmmaker</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2215%22 fill=%22%239dff00%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%224%22 fill=%22%23000%22/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400&family=Michroma&display=swap">
+  <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+  <!-- Gel wobble for the reel frames: a slightly organic, uneven edge like the gel on the CD case -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="gel-wobble" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="5" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <!-- The animated background. Keep it as the first element in <body>. -->
+  <div id="bg" class="neon-bg" aria-hidden="true"></div>
+
+  <main class="content">
+    <!-- 1. HERO -->
+    <section id="top" class="hero">
+      <p class="eyebrow">Freelance · Video Editor · Cinematographer · Filmmaker</p>
+      <!-- Glass name logo: real text (Michroma + Exo 2), styled in styles.css ("Name logo") -->
+      <h1 class="name" data-sweep>
+        <span class="nm-first" data-text="LAKSHAY">LAKSHAY</span>
+        <span class="nm-last" data-text="SACHDEVA">SACHDEVA</span>
+        <span class="orbit" aria-hidden="true"></span>
+        <span class="orbit orbit-track" aria-hidden="true"><i class="orbit-x"><i class="orbit-y"><i class="orbit-dot"></i></i></i></span>
+      </h1>
+      <div class="name-glow" aria-hidden="true"></div>   <!-- lights up under the name once the UFO has swept it -->
+    </section>
+
+    <!-- 2. ME? -->
+    <section id="me" class="section me">
+      <h2 data-sweep>Me?<span class="orbit" aria-hidden="true"></span><span class="orbit orbit-track" aria-hidden="true"><i class="orbit-x"><i class="orbit-y"><i class="orbit-dot"></i></i></i></span></h2>
+      <div class="me-grid">
+        <!-- Replace with your photo: <img class="me-photo" src="me.jpg" alt="Lakshay Sachdeva"> (put me.jpg in public/) -->
+        <!-- Boxing mini-game (src/game.js): Lakshay as particles; poses in images/fight-poses.bin (tools/build-poses.py) -->
+        <div class="me-photo game-box" data-src="images/fight-poses.bin">
+          <canvas role="img" aria-label="Lakshay drawn as green particles, ready for a friendly boxing match"></canvas>
+          <div class="game-ui"><p class="game-title"></p><p class="game-sub"></p>
+            <ul class="game-legend" hidden>
+              <li><svg viewBox="0 0 40 40" aria-hidden="true"><circle class="lg-ring" cx="20" cy="20" r="13"/><circle class="lg-combo" cx="20" cy="20" r="11"/><text x="20" y="24.5">1</text></svg><span><b>COMBO</b> Tap the green numbers on me in order, before their rings close. They keep coming.</span></li>
+              <li><svg viewBox="0 0 40 40" aria-hidden="true"><path class="lg-shield" d="M20 3l15 8-3 18-12 9-12-9-3-18z"/><text x="20" y="25" class="lg-o">1</text></svg><span><b>BLOCK</b> When my side glows orange I&rsquo;m swinging: tap the shields in order before I land.</span></li>
+              <li><svg viewBox="0 0 40 40" aria-hidden="true"><circle class="lg-aim" cx="20" cy="20" r="9"/><path class="lg-aim" d="M20 3v10M20 27v10M3 20h10M27 20h10"/></svg><span><b>PUNCH</b> Tap me anywhere for a quick hit. I duck some of them.</span></li>
+              <li><svg viewBox="0 0 40 40" aria-hidden="true"><text x="20" y="25" class="lg-x">x3</text></svg><span><b>CHAIN</b> Keep hitting for a score multiplier. K.O. me to level up.</span></li>
+            </ul>
+            <button type="button"></button></div>
+        </div>
+        <div class="me-intro">
+          <p>I'm Lakshay, a freelance video editor, cinematographer and filmmaker.</p>
+          <p>I shoot, cut and colour stories: brand films, music videos, short films, documentaries and reels. I care about rhythm, mood and the small details that make a frame feel right.</p>
+          <p>Based in India, working with people everywhere.</p>
+        </div>
+        <div class="me-tools">
+          <h3>Software I use</h3>
+          <!-- logos: Simple Icons (CC0 icon data); the brands belong to their owners -->
+          <ul>
+            <li><span class="sw-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.54 10.73c-.1-.31-.19-.61-.29-.92s-.19-.6-.27-.89c-.08-.28-.15-.54-.22-.78h-.02c-.09.43-.2.86-.34 1.29-.15.48-.3.98-.46 1.48-.13.51-.29.98-.44 1.4h2.54c-.06-.21-.14-.46-.23-.72-.09-.27-.18-.56-.27-.86zm8.58-.29c-.55-.03-1.07.26-1.33.76-.12.23-.19.47-.22.72h2.109c.26 0 .45 0 .57-.01.08-.01.16-.03.23-.08v-.1c0-.13-.021-.25-.061-.37-.178-.56-.708-.94-1.298-.92zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm-7.04 16.511h-2.09c-.07.01-.14-.041-.16-.11l-.82-2.4H5.92l-.76 2.36c-.02.09-.1.15-.19.14H3.09c-.11 0-.14-.06-.11-.18L6.2 7.39c.03-.1.06-.19.1-.31.04-.21.06-.43.06-.65-.01-.05.03-.1.08-.11h2.59c.07 0 .12.03.13.08l3.65 10.25c.03.11.001.161-.1.161zm7.851-3.991c-.021.189-.031.33-.041.42-.01.07-.069.13-.14.13-.06 0-.17.01-.33.021-.159.02-.35.029-.579.029-.23 0-.471-.04-.73-.04h-3.17c.039.31.14.62.31.89.181.271.431.48.729.601.4.17.841.26 1.281.25.35-.011.699-.04 1.039-.11.311-.039.61-.119.891-.23.05-.039.08-.02.08.08v1.531c0 .039-.01.08-.021.119-.021.03-.04.051-.069.07-.32.14-.65.24-1 .3-.471.09-.94.13-1.42.12-.761 0-1.4-.12-1.92-.35-.49-.211-.921-.541-1.261-.95-.319-.39-.55-.83-.69-1.31-.14-.471-.209-.961-.209-1.461 0-.539.08-1.07.25-1.59.16-.5.41-.96.75-1.37.33-.4.739-.72 1.209-.95.471-.23 1.03-.31 1.67-.31.531-.01 1.06.09 1.55.31.41.18.77.45 1.05.8.26.34.47.72.601 1.14.129.4.189.81.189 1.22 0 .24-.01.45-.019.64z"/></svg></span><span class="sw-name">Adobe After Effects</span></li>
+            <li><span class="sw-ico" aria-hidden="true"><svg viewBox="0 0 24 24" class="sw-line"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v14M16 5v14M3 19 21 5"/></svg></span><span class="sw-name">CapCut</span></li>
+            <li><span class="sw-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.15 8.42a2.93 2.93 0 00-1.18-.2 13.9 13.9 0 00-1.09.02v3.36l.39.02h.53c.39 0 .78-.06 1.15-.18.32-.09.6-.28.82-.53.21-.25.31-.59.31-1.03a1.45 1.45 0 00-.93-1.46zM19.75.3H4.25A4.25 4.25 0 000 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm-7.09 11.65c-.4.56-.96.98-1.61 1.22-.68.25-1.43.34-2.25.34l-.5-.01-.43-.01v3.21a.12.12 0 01-.11.14H5.82c-.08 0-.12-.04-.12-.13V6.42c0-.07.03-.11.1-.11l.56-.01.76-.02.87-.02.91-.01c.82 0 1.5.1 2.06.31.5.17.96.45 1.34.82.32.32.57.71.73 1.14.15.42.23.85.23 1.3 0 .86-.2 1.57-.6 2.13zm6.82-3.15v1.95c0 .08-.05.11-.16.11a4.35 4.35 0 00-1.92.37c-.19.09-.37.21-.51.37v5.1c0 .1-.04.14-.13.14h-1.97a.14.14 0 01-.16-.12v-5.58l-.01-.75-.02-.78c0-.23-.02-.45-.04-.68a.1.1 0 01.07-.11h1.78c.1 0 .18.07.2.16a3.03 3.03 0 01.13.92c.3-.35.67-.64 1.08-.86a3.1 3.1 0 011.52-.39c.07-.01.13.04.14.11v.04z"/></svg></span><span class="sw-name">Adobe Premiere Pro</span></li>
+            <li><span class="sw-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.51 13.214c.046-.8.438-1.506 1.03-2.006a3.424 3.424 0 0 1 2.212-.79c.85 0 1.631.3 2.211.79.592.5.983 1.206 1.028 2.005.045.823-.285 1.586-.865 2.153a3.389 3.389 0 0 1-2.374.938 3.393 3.393 0 0 1-2.376-.938c-.58-.567-.91-1.33-.865-2.152M7.35 14.831c.006.314.106.922.256 1.398a7.372 7.372 0 0 0 1.593 2.757 8.227 8.227 0 0 0 2.787 2.001 8.947 8.947 0 0 0 3.66.76 8.964 8.964 0 0 0 3.657-.772 8.285 8.285 0 0 0 2.785-2.01 7.428 7.428 0 0 0 1.592-2.762 6.964 6.964 0 0 0 .25-3.074 7.123 7.123 0 0 0-1.016-2.779 7.764 7.764 0 0 0-1.852-2.043h.002L13.566 2.55l-.02-.015c-.492-.378-1.319-.376-1.86.002-.547.382-.609 1.015-.123 1.415l-.001.001 3.126 2.543-9.53.01h-.013c-.788.001-1.545.518-1.695 1.172-.154.665.38 1.217 1.2 1.22V8.9l4.83-.01-8.62 6.617-.034.025c-.813.622-1.075 1.658-.563 2.313.52.667 1.625.668 2.447.004L7.414 14s-.069.52-.063.831zm12.09 1.741c-.97.988-2.326 1.548-3.795 1.55-1.47.004-2.827-.552-3.797-1.538a4.51 4.51 0 0 1-1.036-1.622 4.282 4.282 0 0 1 .282-3.519 4.702 4.702 0 0 1 1.153-1.371c.942-.768 2.141-1.183 3.396-1.185 1.256-.002 2.455.41 3.398 1.175.48.391.87.854 1.152 1.367a4.28 4.28 0 0 1 .522 1.706 4.236 4.236 0 0 1-.239 1.811 4.54 4.54 0 0 1-1.035 1.626"/></svg></span><span class="sw-name">Blender</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MY WORK: the CD animation (with its heading), then links to the projects -->
+    <!-- NADIR SCROLL ANIMATION
+         A tall section; its inner "sticky" box stays pinned to the screen while you scroll through it.
+         Scroll position picks which of the 210 pre-rendered frames is drawn on the canvas. -->
+    <section id="reel" class="nadir">
+      <div class="nadir-sticky">
+        <!-- 16:9 stage with two overlapping, separately tilted panels (case | player) for a 3D look. -->
+        <div class="nadir-stage">
+          <!-- "My work": above the CD case, level with the player (positions are % of this 16:9 stage) -->
+          <h2 class="work-heading">My work</h2>
+          <div class="nadir-half left" role="img" aria-label="A CD leaves its case and slides into a video player"><canvas id="nadir-left" width="1280" height="720"></canvas></div>
+          <div class="nadir-half right">
+            <canvas id="nadir-right" width="1280" height="720"></canvas>
+            <!-- Plays on the player's screen once the CD is in. Muted, so browsers allow autoplay. -->
+            <video id="nadir-video" class="nadir-video" src="nadir/screen_video.mp4" muted playsinline loop preload="none" aria-hidden="true"></video>
+          </div>
+          <!-- the flying CD, on top -->
+          <div class="nadir-half cd"><canvas id="nadir-cd" width="1280" height="720"></canvas></div>
+        </div>
+        <p class="nadir-loader" id="nadir-loader">LOADING DISC <span id="nadir-pct">0</span>%</p>
+        <p class="nadir-hint" id="nadir-hint">SCROLL TO INSERT CD ↓</p>
+      </div>
+    </section>
+
+    <!-- Reels: 9:16 cards sliding in a row (list of reels in src/reels.js) -->
+    <section id="reels" class="section reels">
+      <h2>Reels<span class="orbit" aria-hidden="true"></span><span class="orbit orbit-track" aria-hidden="true"><i class="orbit-x"><i class="orbit-y"><i class="orbit-dot"></i></i></i></span></h2>
+      <div class="reels-row">
+        <button class="reels-nav prev" type="button" aria-label="Previous reels">&#8249;</button>
+        <div class="reels-track" aria-label="Instagram reels"></div>
+        <button class="reels-nav next" type="button" aria-label="Next reels">&#8250;</button>
+      </div>
+    </section>
+
+    <!-- Links to the actual work: replace each href="#" with the project's link -->
+    <section id="work" class="section">
+      <h2 class="caps">Am called here...<span class="orbit" aria-hidden="true"></span><span class="orbit orbit-track" aria-hidden="true"><i class="orbit-x"><i class="orbit-y"><i class="orbit-dot"></i></i></i></span></h2>
+      <div class="grid">
+        <a class="card" href="#"><div class="thumb" aria-hidden="true"><svg viewBox="0 0 160 90" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><defs><clipPath id="clip-cine"><rect x="7" y="21" width="146" height="48"/></clipPath></defs><rect x="6" y="6" width="148" height="78" rx="4" opacity=".35"/><path class="i-bars" d="M6 20h148M6 70h148" opacity=".6"/><g clip-path="url(#clip-cine)"><circle class="i-sun" cx="112" cy="44" r="10"/><path class="i-hills" d="M-142 62q18.5-10 37 0t37 0q18.5-10 37 0t37 0q18.5-10 37 0t37 0q18.5-10 37 0t37 0"/></g></svg></div><h3>Cinematic</h3><p>Short films &amp; narrative pieces.</p></a>
+        <a class="card" href="#"><div class="thumb" aria-hidden="true"><svg viewBox="0 0 160 90" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="i-bottle" d="M72 20h16v8l6 8v40a4 4 0 0 1-4 4H70a4 4 0 0 1-4-4V36l6-8zM66 50h28"/><path class="i-rays" d="M40 30l14 8M120 30l-14 8M36 56h16M124 56h-16M44 78l10-6M116 78l-10-6"/></svg></div><h3>Commercial</h3><p>Brand films, ads &amp; product videos.</p></a>
+        <a class="card" href="#"><div class="thumb" aria-hidden="true"><svg viewBox="0 0 160 90" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="i-wave" pathLength="100" d="M10 45h10l4-14 6 30 6-40 6 50 6-36 6 22 6-12 4 0h10"/><g class="i-notes"><path d="M112 62V24l28-6v36"/><circle cx="106" cy="62" r="6"/><circle cx="134" cy="56" r="6"/></g></svg></div><h3>Music Videos</h3><p>Rhythm-driven cuts &amp; visual effects.</p></a>
+        <a class="card" href="#"><div class="thumb" aria-hidden="true"><svg viewBox="0 0 160 90" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="34" width="56" height="34" rx="4"/><path d="M86 44l20-10v34l-20-10"/><circle class="i-rec" cx="40" cy="44" r="2.5" fill="currentColor" stroke="none"/><g class="i-reel"><circle cx="46" cy="24" r="10"/><path d="M46 15v18M37 24h18" opacity=".6"/></g><g class="i-reel i-reel2"><circle cx="72" cy="24" r="10"/><path d="M72 15v18M63 24h18" opacity=".6"/></g><path d="M122 22v22a8 8 0 0 0 16 0V22a8 8 0 0 0-16 0zM116 42a14 14 0 0 0 28 0M130 56v12" opacity=".8"/><path class="i-sound" d="M146 28a10 10 0 0 1 0 16M151 23a17 17 0 0 1 0 26"/></svg></div><h3>Documentary</h3><p>Real people, real stories.</p></a>
+        <a class="card" href="#"><div class="thumb" aria-hidden="true"><svg viewBox="0 0 160 90" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="62" y="6" width="36" height="78" rx="7"/><path class="i-play" d="M76 36l12 8-12 8z"/><path d="M74 72h12" opacity=".6"/><path class="i-heart" d="M118 30c-4-6-14-2-10 6l10 10 10-10c4-8-6-12-10-6z"/><path class="i-heart-float" d="M124 22c-2-3-7-1-5 3l5 5 5-5c2-4-3-6-5-3z"/><path class="i-lines" d="M30 40h18M30 50h12" opacity=".6"/></svg></div><h3>Social / Reels</h3><p>Fast, punchy vertical edits.</p></a>
+        <a class="card" href="#"><div class="thumb" aria-hidden="true"><svg viewBox="0 0 160 90" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="40" cy="45" r="20"/><circle cx="80" cy="45" r="20"/><circle cx="120" cy="45" r="20"/><path d="M40 25v40M20 45h40M80 25v40M60 45h40M120 25v40M100 45h40" opacity=".25"/><g class="i-orbit o1"><circle cx="34" cy="40" r="3"/></g><g class="i-orbit o2"><circle cx="86" cy="50" r="3"/></g><g class="i-orbit o3"><circle cx="124" cy="38" r="3"/></g></svg></div><h3>Colour Grading</h3><p>Looks, moods &amp; before/after.</p></a>
+      </div>
+    </section>
+
+    <!-- 4. CONNECT -->
+    <section id="connect" class="section">
+      <h2 data-sweep>Connect with me<span class="orbit" aria-hidden="true"></span><span class="orbit orbit-track" aria-hidden="true"><i class="orbit-x"><i class="orbit-y"><i class="orbit-dot"></i></i></i></span></h2>
+      <p class="lead">Have a project in mind? Let's make something.</p>
+      <div class="links">
+        <a href="mailto:hello@example.com">Email</a>
+        <a href="#">Instagram</a>
+        <a href="#">YouTube</a>
+        <a href="#">Vimeo</a>
+        <a href="#">LinkedIn</a>
+      </div>
+    </section>
+
+    <footer class="footer">© Lakshay Sachdeva</footer>
+  </main>
+
+  <script type="module" src="/src/site.js"></script>
+</body>
+</html>
